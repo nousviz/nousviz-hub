@@ -380,6 +380,7 @@ pub fn run() {
         local::local_setup,
         local::local_start,
         local::local_stop,
+        local::local_reveal,
     ]);
     #[cfg(not(desktop))]
     let builder = builder.invoke_handler(tauri::generate_handler![
