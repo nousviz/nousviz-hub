@@ -25,6 +25,7 @@ interface LocalStatus {
   setup_running: boolean;
   version: string | null;
   url: string | null;
+  path: string;
 }
 
 type StepStatus = "pending" | "running" | "ok" | "error";
@@ -122,8 +123,9 @@ function LocalPanel({ onInstancesChanged }: { onInstancesChanged: () => void }) 
           <div>
             <strong>Run NousViz on this computer</strong>
             <p className="muted">
-              Downloads everything it needs (Python, Node, PostgreSQL, NousViz) into the
-              Hub&apos;s own folder — nothing else on your system is touched.
+              Downloads everything it needs (Python, Node, PostgreSQL, NousViz) into{" "}
+              <code className="local-path-inline">{status.path}</code> — nothing else on
+              your system is touched.
             </p>
           </div>
           <button className="primary" onClick={handleSetup}>
@@ -167,6 +169,13 @@ function LocalPanel({ onInstancesChanged }: { onInstancesChanged: () => void }) 
             <strong> This computer</strong>
             {status.version && <span className="badge"> v{status.version}</span>}
             <span className="muted"> {status.running ? "running" : "stopped"}</span>
+            <button
+              className="local-path"
+              title="Show the install folder"
+              onClick={() => invoke("local_reveal").catch((err) => alert(String(err)))}
+            >
+              {status.path}
+            </button>
           </div>
           <div className="instance-actions">
             {status.running ? (

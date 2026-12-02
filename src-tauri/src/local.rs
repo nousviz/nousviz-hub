@@ -55,6 +55,7 @@ pub struct LocalStatus {
     setup_running: bool,
     version: Option<String>,
     url: Option<String>,
+    path: String,
 }
 
 // ── State init ────────────────────────────────────────────────────────
@@ -1028,7 +1029,16 @@ pub fn local_status(state: tauri::State<'_, LocalState>) -> LocalStatus {
         } else {
             None
         },
+        path: state.base.display().to_string(),
     }
+}
+
+#[tauri::command]
+pub fn local_reveal(state: tauri::State<'_, LocalState>) -> Result<(), String> {
+    if !state.base.exists() {
+        return Err("Nothing installed yet".into());
+    }
+    tauri_plugin_opener::reveal_item_in_dir(&state.base).map_err(|e| e.to_string())
 }
 
 #[tauri::command]
